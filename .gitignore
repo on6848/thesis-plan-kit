@@ -1,0 +1,8 @@
+# 論文の PDF と、取り込みの途中のファイル（著作物のため公開しない）
+papers/inbox/*
+!papers/inbox/.gitkeep
+work/
+# 論文ノートのデータ（ページ画像と和訳）
+site/papers/*/
+site/papers/index.json
+__pycache__/
