@@ -13,6 +13,22 @@
   - 参考文献の「論文を一覧に追加」で、手元の Claude Code に取り込みを依頼する。
 - **スキル**：論文の取り込み（PDF の入手から和訳・図の切り出しまで）、本の執筆、公開の手順を、Claude Code が `.claude/skills/` から読んで実行する。
 
+## 論文ノートの画面
+
+![論文ノートの画面。左に文献の一覧、中央に原論文のページ画像、右に和訳と、原論文から切り出した図と説明文の和訳が並ぶ](docs/reader.png)
+
+## 操作の様子
+
+本の見開きをめくり、「論文」ボタンから論文ノートを開いて、和訳を読み、引用番号から参考文献を出し、蛍光ペン・要約ペン・ふせんで書き込み、訳語と参考文献のタブを見るまでの操作を録画した（1.5 倍速）。
+
+![操作の録画。本から論文ノートを開き、和訳を読み、蛍光ペン・要約ペン・ふせんで書き込む](docs/demo.gif)
+
+高画質の動画：[docs/demo.mp4](docs/demo.mp4)
+
+画面と動画に映っている論文は、このひな形の取り込み手順（ingest-papers スキル）で取り込んだ見本である。和訳は Claude のサブエージェントが行った。見本の論文の出典は以下のとおりであり、CC BY 4.0 で公開されている。
+
+F. J. Postigo-Capellán, J. M. Alcalde-Llergo, A. Sánchez-Raya, C. Pérez-Dueñas, and E. Yeguas-Bolívar, "Integrating Agentic AI and Spatial Computing for Adaptive Neurodevelopmental VR Therapy," arXiv:2612.21143, 2026.（[arXiv](https://arxiv.org/abs/2612.21143)、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）
+
 ## 使い方
 
 ```mermaid

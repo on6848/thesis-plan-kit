@@ -1902,6 +1902,17 @@ addEventListener('message',async e=>{const d=e.data;if(!d||d.type!=='slv-db'||e.
 addEventListener('message',async e=>{const d=e.data;if(!d||d.type!=='slv-sample'||e.source!==f.contentWindow)return;const re=m=>e.source.postMessage(Object.assign({type:'slv-sample-re',id:d.id},m),'*');
  try{if(!window.claude||!window.claude.use)return re({err:'no_claude'});const s=await Promise.race([window.claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),60000))]);if(!s)return re({err:'null'});
   const r=await s(String(d.prompt).slice(0,20000),{modelTier:'complex'});re({text:r&&r.text||''})}catch(x){re({err:(x&&x.code)||'error',msg:String(x&&x.message||x).slice(0,200)})}});
+/* 対訳ページ（枠の中）からの、書き込みの同期（slv-ink：ink/<論文 id>/a/…）と論文の関係（slv-rel：relations/…）の読み書きを、本のページが代わりに行う。
+   claude.ai の外で開いたときは、待たせずにすぐ「使えない」と返す */
+addEventListener('message',async e=>{const d=e.data;if(!d||(d.type!=='slv-ink'&&d.type!=='slv-rel')||e.source!==f.contentWindow)return;const ink=d.type==='slv-ink';
+ const re=m=>e.source.postMessage(Object.assign({type:d.type+'-re',id:d.id},m),'*');
+ try{const ok=ink?/^ink\/[A-Za-z0-9_.-]{1,120}\/a(\/[A-Za-z0-9_.:@+~-]{1,400})?$/:/^relations(\/[A-Za-z0-9_-]{1,120})?$/;if(!ok.test(String(d.path)))return re({err:'error',msg:'path'});
+  if(!window.claude||!window.claude.use)return re({err:'no_claude'});
+  const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),20000))]);if(!db)return re({err:'null'});
+  if(d.op==='set'){await db.doc(d.path).set(d.data);return re({out:true})}
+  if(d.op==='delete'&&!ink){await db.doc(d.path).delete();return re({out:true})}
+  const q=await db.collection(d.path).get();const docs=q.docs.map(x=>Object.assign({id:x.id},x.data()));
+  re({out:ink?{docs,cache:!!(q.metadata&&q.metadata.fromCache)}:docs})}catch(x){re({err:(x&&x.code)||'error',msg:String(x&&x.message||x).slice(0,200)})}});
 document.addEventListener('keydown',e=>{if(!o.hidden){if(e.key==='Escape')close();e.stopPropagation()}},true)})();</script>
 </body>
 </html>
