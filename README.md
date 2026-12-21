@@ -13,6 +13,32 @@
 
 ## 使った技術
 
+```mermaid
+flowchart TB
+  pdf["論文の PDF"]
+  subgraph pc["手元の PC"]
+    pop["poppler-utils<br>ページ画像・本文<br>単語の位置"]
+    sub["Claude のサブエージェント<br>和訳"]
+    py["Python 3・Pillow<br>図の切り出し・和訳の結合"]
+    cc["Claude Code のスキル<br>本の執筆"]
+    book["build_book.py<br>Python 3"]
+    pop --> sub --> py
+    pop --> py
+    cc -- "Markdown" --> book
+  end
+  subgraph br["ブラウザ（HTML・CSS・JavaScript）"]
+    reader["論文ノート<br>KaTeX"]
+    page["見開きの本"]
+    ls[("localStorage<br>書き込み")]
+    reader <--> ls
+  end
+  art["claude.ai の artifact<br>window.claude<br>データベース"]
+  pdf --> pop
+  py --> reader
+  book --> page
+  reader & page -- "公開" --> art
+```
+
 | 技術 | 用途 |
 | --- | --- |
 | Claude Code のスキル（`.claude/skills/`） | 論文の取り込み、本の執筆、公開の手順を Claude に実行させる |
